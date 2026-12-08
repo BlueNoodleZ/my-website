@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery_BlueNoodleZ</title>
+<link rel="stylesheet" href="css/style.css">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Marvel:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+</head>
+<div class="gallery-box">
+<h1 class="test">Boodle's Gallery</h1>
+<p class="software"> software used: Medibang, Veikk drawing tablet, Adobe Photoshop and Illustrator, Procreate.</p>
+</div>
+<div class="gallery">
+<body><img src="image/Art-1.png" class="one">
+<img src="image/Art-2.jpg" class="two">
+<img src="image/Art-3.png" class="three">
+<img src="image/art-4.png" class="four">
+<img src="image/Art-5.png" class="five">
+<img src="image/Art-6.jpg" class="six">
+<img src="image/Art-7.PNG" class="seven">
+</div>
+
+<div class="preview" id="preview">
+        <span class="close" id="close">&times;</span>
+        <img id="previewImage">
+    </div>
+
+    <script>
+        const images = document.querySelectorAll(".gallery img");
+        const preview = document.getElementById("preview");
+        const previewImage = document.getElementById("previewImage");
+        const close = document.getElementById("close");
+
+        images.forEach(image => {
+            image.addEventListener("click", function() {
+                preview.style.display = "flex";
+                previewImage.src = this.src;
+            });
+        });
+
+        close.addEventListener("click", function() {
+            preview.style.display = "none";
+        });
+
+        preview.addEventListener("click", function(event) {
+            if (event.target === preview) {
+                preview.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
